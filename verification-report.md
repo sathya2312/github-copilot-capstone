@@ -101,3 +101,10 @@ This confirms the `check` command is suitable as a **CI gate**: it exits non-zer
 ## 5. Verification Outcome
 
 **All code and content verification checks pass.** No blocking defects found. Proceeds to Step 8 (PR).
+
+## Final Validation
+
+Capstone project validated through GitHub Copilot Agentic SDLC workflow.
+
+Final Validation
+Capstone project validated through GitHub Copilot Agentic SDLC workflow.
