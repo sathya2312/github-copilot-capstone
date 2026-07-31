@@ -1,6 +1,6 @@
 # Architecture — Automated Documentation Sync (`doc-sync`)
 
-> Based on [requirements.md](./requirements.md). Prepared as the Step 2 (Architecture) deliverable of the Agentic SDLC capstone exercise.
+> Based on [requirements.md](../requirements/requirements.md). Prepared as the Step 2 (Architecture) deliverable of the Agentic SDLC capstone exercise.
 
 ## 1. Scope Decision
 

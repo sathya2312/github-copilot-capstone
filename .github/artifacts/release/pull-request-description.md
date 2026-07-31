@@ -46,7 +46,7 @@ doc-sync: docs\API_REFERENCE.md is up to date.   (exit code 0)
 doc-sync: docs\API_REFERENCE.md is OUT OF SYNC with source.   (exit code 1, diff printed)
 ```
 
-Full details, including the content-quality check of the generated `docs/API_REFERENCE.md`, are in [verification-report.md](./verification-report.md).
+Full details, including the content-quality check of the generated `docs/API_REFERENCE.md`, are in [verification-report.md](../verification/verification-report.md).
 
 ## Known Limitations
 

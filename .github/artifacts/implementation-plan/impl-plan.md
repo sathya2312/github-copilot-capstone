@@ -1,6 +1,6 @@
 # Implementation Plan — `doc-sync`
 
-> Step 4 deliverable. Task breakdown generated from [architecture.md](./architecture.md) and [design-review.md](./design-review.md), ordered by dependency.
+> Step 4 deliverable. Task breakdown generated from [architecture.md](../architecture/architecture.md) and [design-review.md](../design-review/design-review.md), ordered by dependency.
 
 ## Task List
 

@@ -1,0 +1,46 @@
+{
+  "servers": {
+    "filesystem": {
+      "type": "stdio",
+      "command": "cmd",
+      "args": [
+        "/c", "npx", "-y", "@modelcontextprotocol/server-filesystem",
+        "${workspaceFolder}/.github/src",
+        "${workspaceFolder}/.github/tests",
+        "${workspaceFolder}/.github/artifacts"
+      ]
+    },
+    "docs": {
+      "type": "stdio",
+      "command": "cmd",
+      "args": [
+        "/c", "npx", "-y", "@modelcontextprotocol/server-filesystem",
+        "${workspaceFolder}/.github/docs",
+        "${workspaceFolder}/.github/artifacts"
+      ]
+    },
+    "github": {
+      "type": "http",
+      "url": "https://api.githubcopilot.com/mcp/",
+      "headers": {
+        "Authorization": "Bearer ${input:github_mcp_pat}"
+      }
+    },
+    "confluence": {
+      "type": "stdio",
+      "command": "python",
+      "args": ["-m", "uv", "tool", "run", "mcp-atlassian"],
+      "env": {
+        "CONFLUENCE_URL": "${input:confluence_url}",
+        "CONFLUENCE_USERNAME": "${input:confluence_username}",
+        "CONFLUENCE_API_TOKEN": "${input:confluence_api_token}"
+      }
+    }
+  },
+  "inputs": [
+    { "id": "github_mcp_pat", "type": "promptString", "description": "GitHub Personal Access Token (repo scope) — used to authenticate with the GitHub MCP hosted remote server", "password": true },
+    { "id": "confluence_url", "type": "promptString", "description": "Confluence base URL — for Atlassian Cloud use https://yourteam.atlassian.net (no /wiki suffix needed by mcp-atlassian)" },
+    { "id": "confluence_username", "type": "promptString", "description": "Confluence account email / username" },
+    { "id": "confluence_api_token", "type": "promptString", "description": "Confluence API token — create at id.atlassian.com/manage-profile/security/api-tokens", "password": true }
+  ]
+}

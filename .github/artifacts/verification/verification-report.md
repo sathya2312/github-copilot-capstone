@@ -105,6 +105,3 @@ This confirms the `check` command is suitable as a **CI gate**: it exits non-zer
 ## Final Validation
 
 Capstone project validated through GitHub Copilot Agentic SDLC workflow.
-
-Final Validation
-Capstone project validated through GitHub Copilot Agentic SDLC workflow.
