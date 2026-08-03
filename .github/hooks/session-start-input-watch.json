@@ -1,0 +1,11 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File ./.github/hooks/scripts/check-input-folder.ps1",
+        "timeout": 10
+      }
+    ]
+  }
+}

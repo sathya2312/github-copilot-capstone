@@ -1,0 +1,12 @@
+{
+  "name": "confluence-mcp",
+  "description": "Confluence MCP server using mcp-atlassian 0.23.0 (PyPI). Installed into this environment via: python -m pip install mcp-atlassian. Launched via 'python -m uv tool run mcp-atlassian' so it works regardless of whether the Scripts directory is on PATH. Credentials supplied via ${input:...} interactive prompts — never stored in this file or any committed file.",
+  "type": "stdio",
+  "command": "python",
+  "args": ["-m", "uv", "tool", "run", "mcp-atlassian"],
+  "env": {
+    "CONFLUENCE_URL": "${input:confluence_url}",
+    "CONFLUENCE_USERNAME": "${input:confluence_username}",
+    "CONFLUENCE_API_TOKEN": "${input:confluence_api_token}"
+  }
+}

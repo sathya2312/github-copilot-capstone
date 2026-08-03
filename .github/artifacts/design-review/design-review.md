@@ -1,6 +1,6 @@
 # Design Review — `doc-sync` Architecture
 
-> Step 3 deliverable. Reviewer role: GitHub Copilot acting as senior reviewer against [architecture.md](./architecture.md), prior to implementation.
+> Step 3 deliverable. Reviewer role: GitHub Copilot acting as senior reviewer against [architecture.md](../architecture/architecture.md), prior to implementation.
 
 ## 1. Review Method
 
@@ -23,7 +23,7 @@ Architecture was reviewed against: correctness/completeness of scope, security p
 
 ## 3. Architecture Updates Made As a Result
 
-Based on findings #1, #3, #7, #8, and #10, [architecture.md](./architecture.md) is considered final as written (these decisions were folded into §3 "Data Flow", §6 "Assumptions", and §7 "Non-Functional Considerations" rather than requiring a separate revision pass) — no structural component changes were needed, only clarified behavioral contracts, which are now also reflected as explicit tasks in [impl-plan.md](./impl-plan.md) and test cases in the sample implementation.
+Based on findings #1, #3, #7, #8, and #10, [architecture.md](../architecture/architecture.md) is considered final as written (these decisions were folded into §3 "Data Flow", §6 "Assumptions", and §7 "Non-Functional Considerations" rather than requiring a separate revision pass) — no structural component changes were needed, only clarified behavioral contracts, which are now also reflected as explicit tasks in [impl-plan.md](../implementation-plan/impl-plan.md) and test cases in the sample implementation.
 
 ## 4. Residual Risks Carried Forward (Not Blocking)
 
@@ -31,7 +31,7 @@ Based on findings #1, #3, #7, #8, and #10, [architecture.md](./architecture.md) 
 - No structured docstring section parsing (Args/Returns/Raises tables).
 - No performance testing at scale (1000+ file repositories).
 
-These are captured as **Known Limitations** in [pull-request-description.md](./pull-request-description.md).
+These are captured as **Known Limitations** in [pull-request-description.md](../release/pull-request-description.md).
 
 ## 5. Review Outcome
 

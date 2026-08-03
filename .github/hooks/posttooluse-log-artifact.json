@@ -1,0 +1,11 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "type": "command",
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File ./.github/hooks/scripts/log-artifact-change.ps1",
+        "timeout": 10
+      }
+    ]
+  }
+}
