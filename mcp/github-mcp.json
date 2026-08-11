@@ -1,0 +1,9 @@
+{
+  "name": "github-mcp",
+  "description": "GitHub MCP Server — official hosted remote endpoint (api.githubcopilot.com/mcp/). No Docker or local binary needed. Authenticate with a GitHub Personal Access Token (repo scope) supplied via the GITHUB_MCP_PAT environment variable — never hardcode the token here. Requires VS Code 1.101+ or any MCP host that supports remote HTTP servers.",
+  "type": "http",
+  "url": "https://api.githubcopilot.com/mcp/",
+  "headers": {
+    "Authorization": "Bearer ${GITHUB_MCP_PAT}"
+  }
+}

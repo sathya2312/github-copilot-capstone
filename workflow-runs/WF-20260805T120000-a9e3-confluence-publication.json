@@ -1,0 +1,41 @@
+{
+  "run_id": "WF-20260805T120000-a9e3",
+  "prepared_at": "2026-08-05T12:00:08Z",
+  "publication_status": "pending_human_confirmation",
+  "pages": [
+    {
+      "title": "WF-20260805T120000-a9e3 — Execution Summary (Fund Transfer)",
+      "source_artifact": ".github/artifacts/reporting/execution-summary.md",
+      "page_id": null,
+      "page_url": null,
+      "published_at": null,
+      "publication_status": "pending_human_confirmation"
+    },
+    {
+      "title": "WF-20260805T120000-a9e3 — Workflow Run Summary (Fund Transfer)",
+      "source_artifact": ".github/artifacts/reporting/workflow-run-summary.md",
+      "page_id": null,
+      "page_url": null,
+      "published_at": null,
+      "publication_status": "pending_human_confirmation"
+    },
+    {
+      "title": "WF-20260805T120000-a9e3 — Release Summary (Fund Transfer)",
+      "source_artifact": ".github/artifacts/reporting/release-summary.md",
+      "page_id": null,
+      "page_url": null,
+      "published_at": null,
+      "publication_status": "pending_human_confirmation"
+    },
+    {
+      "title": "WF-20260805T120000-a9e3 — Verification Report (Fund Transfer)",
+      "source_artifact": ".github/artifacts/verification/verification-report.md",
+      "page_id": null,
+      "page_url": null,
+      "published_at": null,
+      "publication_status": "pending_human_confirmation"
+    }
+  ],
+  "mcp_server": "confluence",
+  "note": "Publication requires explicit human confirmation and live Confluence MCP credentials configured via environment variables (CONFLUENCE_URL, CONFLUENCE_USERNAME, CONFLUENCE_PERSONAL_TOKEN). Do not hardcode credentials. Execute publish action only after user says 'Yes, publish to Confluence'."
+}

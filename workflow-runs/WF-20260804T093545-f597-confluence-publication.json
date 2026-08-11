@@ -1,0 +1,28 @@
+{
+  "run_id": "WF-20260804T093545-f597",
+  "publication_status": "pending",
+  "reason": "Confluence MCP configuration is ready, but publication was not executed by the workflow runner without explicit human confirmation.",
+  "target": "Confluence MCP publication for reporting summaries",
+  "pages": [
+    {
+      "title": "Verification Report",
+      "source_artifact": ".github/artifacts/verification/verification-report.md",
+      "publication_status": "pending"
+    },
+    {
+      "title": "Review Findings",
+      "source_artifact": ".github/artifacts/code-review/review-findings.md",
+      "publication_status": "pending"
+    },
+    {
+      "title": "Execution Summary",
+      "source_artifact": ".github/artifacts/reporting/execution-summary.md",
+      "publication_status": "pending"
+    },
+    {
+      "title": "Workflow Run Summary",
+      "source_artifact": ".github/artifacts/reporting/workflow-run-summary.md",
+      "publication_status": "pending"
+    }
+  ]
+}

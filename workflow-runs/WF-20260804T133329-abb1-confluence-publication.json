@@ -1,0 +1,36 @@
+{
+  "run_id": "WF-20260804T133329-abb1",
+  "publication_status": "published",
+  "reason": "All 4 page(s) published successfully at 2026-08-04T14:25:27Z.",
+  "target": "Confluence MCP publication for reporting summaries",
+  "pages": [
+    {
+      "title": "Verification Report",
+      "source_artifact": ".github/artifacts/verification/verification-report.md",
+      "publication_status": "published",
+      "page_id": "11304962",
+      "page_url": "https://sathya2312.atlassian.net/wiki/spaces/Documentat/pages/11304962/Verification+Report"
+    },
+    {
+      "title": "Review Findings",
+      "source_artifact": ".github/artifacts/code-review/review-findings.md",
+      "publication_status": "published",
+      "page_id": "11337729",
+      "page_url": "https://sathya2312.atlassian.net/wiki/spaces/Documentat/pages/11337729/Review+Findings"
+    },
+    {
+      "title": "Execution Summary",
+      "source_artifact": ".github/artifacts/reporting/execution-summary.md",
+      "publication_status": "published",
+      "page_id": "11370497",
+      "page_url": "https://sathya2312.atlassian.net/wiki/spaces/Documentat/pages/11370497/Execution+Summary"
+    },
+    {
+      "title": "Workflow Run Summary",
+      "source_artifact": ".github/artifacts/reporting/workflow-run-summary.md",
+      "publication_status": "published",
+      "page_id": "11403265",
+      "page_url": "https://sathya2312.atlassian.net/wiki/spaces/Documentat/pages/11403265/Workflow+Run+Summary"
+    }
+  ]
+}

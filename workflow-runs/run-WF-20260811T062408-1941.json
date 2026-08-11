@@ -1,0 +1,190 @@
+{
+  "run_id": "WF-20260811T062408-1941",
+  "requirement_received": "As a customer, I want to reset my password, so that I can regain access to my account.",
+  "trigger": "chat",
+  "command": "Execute Agentic SDLC Workflow",
+  "started_at": "2026-08-11T07:12:26Z",
+  "completed_at": null,
+  "workflow_completion_status": "paused_pending_human_review",
+  "open_items": [
+    "Condition 4 (architecture.md deployment-assumption documentation update, task T12) not yet closed - tracked for Release phase.",
+    "Phase 9 (Confluence Publication) held pending genuine direct human confirmation; see phase 9 note for provenance history.",
+    "Phase 10 (Release) not started."
+  ],
+  "phases": [
+    {
+      "phase": 1,
+      "name": "requirements",
+      "agent_executed": "requirements-analyst",
+      "mcp_used": [
+        "filesystem-mcp",
+        "documentation-mcp"
+      ],
+      "artifacts": [
+        "requirements.md"
+      ],
+      "content": {
+        "requirements.md": "> Phase 1 (Requirements) deliverable for Workflow Execution ID WF-20260811T062408-1941. Based on the raw requirement captured in chat.\n\n# Requirements - Password Reset\n\n## 1. Business Objective\nEnable customers to independently regain access to their account when they cannot remember or use their current password, without requiring manual intervention from support staff.\n\n## 2. Functional Requirements\nFR1: initiate reset via email/username on login screen. FR2: time-limited reset token emailed to registered address. FR3: reset link allows setting a new password subject to existing password policy. FR4: token invalidated after single use or expiry. FR5: system confirms reset completion via UI/email. FR6: anti-enumeration - generic response regardless of registration status. FR7: customer can log in immediately with new password.\n\n## 3. Non-Functional Requirements\nNFR1: 30-minute token expiry (assumed). NFR2: 5-minute email delivery SLA (assumed). NFR3: TLS/HTTPS required for all reset traffic. NFR4: reuse existing password complexity policy. NFR5: rate limiting per account and per source IP. NFR6: audit logging of all reset attempts without logging plaintext passwords/full tokens. NFR7: WCAG 2.1 AA accessibility (assumed).\n\n## 4. Assumptions\nSelf-service email-based reset only (no SMS/agent-mediated path); 30-min token expiry; reuse of existing password/accessibility policy; no new MFA step introduced.\n\n## 5. Clarification Questions (open at time of drafting; later treated as resolved by stated assumptions per workflow direction, not a directly-typed user message)\n1. Should rate-limiting thresholds follow existing policy or be newly defined?\n2. Is email the only intended delivery channel?\n3. Does an existing password complexity policy exist to reuse?\n4. Should all other active sessions be invalidated after a successful reset?\n5. What is the actual required token-expiration window and accessibility standard?\n\n## Source Requirement\n\"As a customer, I want to reset my password, so that I can regain access to my account.\"\n"
+      },
+      "human_approval_status": "not_hook_gated; proceeded on orchestrator direction, not a direct user approval message",
+      "status": "completed"
+    },
+    {
+      "phase": 2,
+      "name": "architecture",
+      "agent_executed": "architect",
+      "mcp_used": [
+        "filesystem-mcp",
+        "documentation-mcp"
+      ],
+      "artifacts": [
+        "architecture.md"
+      ],
+      "content": {
+        "architecture.md": "> Phase 2 (Architecture) deliverable for Workflow Execution ID WF-20260811T062408-1941. Based on requirements.md.\n\n# Architecture - Password Reset\n\n## Scope Decisions\nD1: Invalidate all active sessions/refresh tokens for the account on successful reset (resolves previously open session-invalidation question).\nD2: Dual-key rate limiting - max 3 reset requests per account per 15-min sliding window, and max 10 reset requests per source IP per 15-min sliding window, enforced independently.\nD3: Token TTL discrepancy - NFR1 requires 30-minute token lifetime; existing src/reset_token_service.py (TOKEN_TTL_SECONDS) defaulted to 60 minutes. Architecture mandates reconfiguration to 1800 seconds before implementation is considered complete.\nD4: Email-only delivery channel, no SMS/agent path.\nD5: Reuse existing password-complexity policy and existing password-hashing service via injected PasswordHasher protocol - no new hashing dependency.\nD6: Anti-enumeration enforced structurally - handler always returns the same generic message/HTTP 200 regardless of branch.\n\n## Component Diagram (mermaid flowchart)\nClient -> Auth API (src/auth_api.py) -> RateLimiter (src/rate_limiter.py, per-account + per-IP), ResetTokenService (src/reset_token_service.py), PasswordValidator (src/password_validator.py), AuditLogger (src/audit_logger.py), EmailServiceAdapter (src/email_service.py) -> UserStore (existing), SessionManager (existing), PasswordHasher (existing) -> EmailProvider (existing) -> Customer.\n\n## Data Flow (10 steps)\nRequest over HTTPS -> dual rate-limit check -> generic response regardless of match/no-match/rate-limited -> if eligible, ResetTokenService issues CSPRNG token, stores SHA-256 hash plus 30-min expiry, EmailServiceAdapter sends link -> every outcome audit-logged with hashed identifiers only -> customer opens link within 30 min, submits new password -> PasswordValidator checks complexity before touching token; token validated (unexpired, unused, hash match) -> on success: token consumed, password hash updated, all active sessions invalidated (D1) -> success confirmation plus follow-up email sent, audit-logged -> customer logs in immediately; invalid/expired/used token returns generic error.\n\n## Key Components\nAuth API (src/auth_api.py), Reset Token Service (src/reset_token_service.py), Rate Limiter (src/rate_limiter.py), Password Validator (src/password_validator.py), Email Service Adapter (src/email_service.py), Audit Logger (src/audit_logger.py). Existing/external: UserStore, SessionManager, PasswordHasher, Web/Mobile Client, Transactional Email Provider (all Not Found - existing org services outside this workflow scope).\n\n## Technology Choices\nsecrets.token_urlsafe plus hashlib SHA-256 for tokens (stdlib, no new dependency). Existing org PasswordHasher reused. In-process sliding-window rate limiting (collections.deque plus threading.Lock, stdlib) for single-instance deployment; Redis flagged as an optional, justified future dependency ONLY if horizontally scaled - not adopted now. TLS termination at existing gateway. Structured JSON audit logging via stdlib json/time.\n\n## Assumptions Carried Into Design\nSelf-service email-only reset; 30-min token expiry supersedes existing 60-min default (D3); existing password policy/hashing/session/email infra reused as-is; no new MFA step; D2 rate-limit thresholds are new and subject to Design Review confirmation/tuning.\n"
+      },
+      "human_approval_status": "approved (Architecture Review gate; hook-enforced invocation)",
+      "status": "completed"
+    },
+    {
+      "phase": 3,
+      "name": "design-review",
+      "agent_executed": "design-reviewer",
+      "mcp_used": [
+        "filesystem-mcp",
+        "documentation-mcp"
+      ],
+      "artifacts": [
+        "design-review.md"
+      ],
+      "content": {
+        "design-review.md": "> Phase 3 (Design Review) deliverable for Workflow Execution ID WF-20260811T062408-1941. Based on architecture.md.\n\n# design-review.md - Password Reset\n\n## Verdict: Approved - proceed to Implementation Planning, subject to 5 Conditions of Approval\n\nCondition 1 (S1, D3 TTL fix): Task to set TOKEN_TTL_SECONDS = 1800 plus a test asserting the value.\nCondition 2 (S2, timing-safe compare): Task to use hmac.compare_digest for token hash comparison.\nCondition 3 (C1, D2 rate limiter): Task to add per-IP sliding-window bucket, independent of per-account bucket, with a test proving independence.\nCondition 4 (P1, deployment assumption): Architecture's Assumptions section updated to state single-instance deployment assumption explicitly.\nCondition 5 (T1, test coverage): New/updated tests for items 1-3 above and generic-response invariance across all branches.\n\n## Other findings (non-blocking, not required conditions)\nS3: no rate limit on confirm-reset endpoint (accepted with mitigation).\nS4: rate-limit trip audit-log granularity not specified (deferred, not blocking).\nC2: no explicit FR1-FR7 traceability table in architecture.md (recommended follow-up, not blocking).\nC4: D6 anti-enumeration wording scoped to request step only; recommend broadening to cover confirm step too.\nE1: PasswordHasher reuse via protocol confirmed as good practice, no new dependency.\n\n## Reviewer's explicit escalation rule\nShould Implementation Planning fail to carry forward Conditions 1-3 as named tasks, this should be treated as grounds to re-open Design Review.\n\nNo blocking Risk was recorded lacking a mitigation path.\n"
+      },
+      "human_approval_status": "approved (Design Review Approved gate; hook-enforced invocation)",
+      "status": "completed",
+      "verdict": "Approved (5 mandatory Conditions of Approval, no blocking risk)"
+    },
+    {
+      "phase": 4,
+      "name": "implementation-plan",
+      "agent_executed": "implementation-planner",
+      "mcp_used": [
+        "filesystem-mcp"
+      ],
+      "artifacts": [
+        "impl-plan.md"
+      ],
+      "content": {
+        "impl-plan.md": "> Phase 4 (Implementation Plan) deliverable for Workflow Execution ID WF-20260811T062408-1941. Based on architecture.md and design-review.md.\n\n# impl-plan.md - Password Reset\n\n## Condition of Approval to Task Mapping\nCondition 1 (Token TTL) -> T05 (fix), T13 (test).\nCondition 2 (Timing-safe comparison) -> T06 (fix), T14 (test).\nCondition 3 (Per-IP rate limiting) -> T03 (fix), T15 (test).\nCondition 4 (Deployment assumption doc) -> T12.\nCondition 5 (Test coverage a-d) -> T13, T14, T15, T16.\n\n## Task Table summary (20 tasks, T01-T20)\nT01 Protocol interfaces (UserStore/SessionManager/PasswordHasher). T02 Baseline RateLimiter per-account bucket. T03 Independent per-IP bucket (Condition 3). T04 Baseline ResetTokenService. T05 TOKEN_TTL_SECONDS=1800 (Condition 1). T06 hmac.compare_digest (Condition 2). T07 PasswordValidator. T08 EmailServiceAdapter. T09 AuditLogger. T10 Auth API orchestration. T11 SessionManager invalidate-all-sessions wiring (D1). T12 Update architecture.md Assumptions section (Condition 4, docs only). T13-T16 mandatory tests (Condition 5a-5d). T17-T20 optional backlog items (S3, S4, C2, C4).\n\n## Critical Path\nT04 -> T06 -> T10 -> T11 -> T16 (equivalently T02 -> T03 -> T10 -> T11 -> T16) - 5 sequential tasks. T10 is the hard join point requiring T01-T09 complete; T16 is the effective Developer-phase exit gate.\n"
+      },
+      "human_approval_status": "approved (Implementation Plan gate; hook-enforced invocation)",
+      "status": "completed"
+    },
+    {
+      "phase": 5,
+      "name": "implementation",
+      "agent_executed": "developer",
+      "mcp_used": [
+        "filesystem-mcp",
+        "github-mcp"
+      ],
+      "artifacts": [
+        "src/rate_limiter.py",
+        "src/reset_token_service.py",
+        "src/email_service.py",
+        "src/auth_api.py",
+        "tests/test_password_reset.py"
+      ],
+      "content": {
+        "implementation-summary.md": "Phase 5 (Implementation) developer summary for WF-20260811T062408-1941. Based on impl-plan.md.\n\nImplemented all Must-priority tasks T02-T11 plus mandatory test tasks T13-T16. T12 (architecture.md doc update) tracked at orchestrator level, not a code change, correctly skipped by developer.\n\nFiles changed:\n- src/rate_limiter.py - added independent per-IP bucket (is_ip_allowed/reset_ip, 10 req/15min), refactored shared purge/record logic into _check_and_record helper (Condition 3 / T03).\n- src/reset_token_service.py - TOKEN_TTL_SECONDS changed from 3600 to 1800 (Condition 1 / T05); hash lookup replaced with _find_record() using hmac.compare_digest instead of equality comparison (Condition 2 / T06).\n- src/email_service.py - reset-email copy updated from 60 minutes to 30 minutes.\n- src/auth_api.py - handle_reset_request now checks both per-account and per-IP rate limits independently, routing either denial to the same generic 200 response (anti-enumeration preserved); session-invalidation wiring (D1) verified already present.\n- tests/test_password_reset.py - added TestTokenTtlBoundary (T13), TestTokenComparisonUsesConstantTimeCompare (T14), TestRateLimiterIndependentBuckets (T15), TestGenericResponseInvariance (T16).\n\nVerified as already compliant, no change needed: src/password_validator.py, src/audit_logger.py.\n\nNo out-of-scope files touched.\n\nLocal test run at end of Phase 5: pytest tests/test_password_reset.py -v -> 48 passed, 0 failed (0.20s).\n"
+      },
+      "human_approval_status": "not_hook_gated; human-in-the-loop summary provided, no formal gate",
+      "status": "completed",
+      "local_test_result": "48 passed, 0 failed"
+    },
+    {
+      "phase": 6,
+      "name": "implementation-review",
+      "agent_executed": "code-reviewer",
+      "mcp_used": [
+        "filesystem-mcp",
+        "github-mcp"
+      ],
+      "artifacts": [
+        "review-findings.md"
+      ],
+      "content": {
+        "review-findings.md": "> Phase 6 (Implementation Review) deliverable for WF-20260811T062408-1941. Based on impl-plan.md and the developer's Phase 5 changes.\n\n# review-findings.md\n\n## Verdict: Approved\n\n## Conditions of Approval Verification\nCondition 1 (TTL=1800): Pass in code and tests (TestTokenTtlBoundary).\nCondition 2 (hmac.compare_digest, no equality comparison of hash values): Pass - _find_record() uses hmac.compare_digest exclusively. Tests: TestTokenComparisonUsesConstantTimeCompare.\nCondition 3 (independent per-IP rate limiting): Pass - separate account/IP bucket dicts, both checked unconditionally. Tests: TestRateLimiterIndependentBuckets.\nCondition 4 (architecture.md deployment-assumption doc): Not Found / out of scope for this agent (src/ review only).\nCondition 5 (test coverage a-d): Pass - all 4 new test classes present and manually traced.\n\n## Checklist\nCorrectness: Pass. Security: Pass (no hardcoded secrets/paths; stdlib-only new code; CSPRNG tokens; timing-safe compare; hashed rate-limiter keys; redacted audit logs). Error Handling: Pass. Test Coverage: Pass (manually traced, execution not possible in this agent's toolset). Code Clarity: Pass. DRY: Pass with a noted non-blocking gap. Dependency Safety: Pass.\n\n## Blocking Action Items\nNone found.\n\n## Non-Blocking Follow-Ups\n1. Test execution not performed by this agent (no Bash tool) - deferred to Test Engineer phase.\n2. _find_record early-returns on first compare_digest match - optional hardening.\n3. UserStore.find_by_id accessed via getattr fallback - add to Protocol explicitly.\n4. Two near-duplicate hash helpers - consider consolidating later.\n"
+      },
+      "human_approval_status": "approved (Implementation Review gate; hook-enforced invocation)",
+      "status": "completed",
+      "verdict": "Approved, no blocking action items"
+    },
+    {
+      "phase": 7,
+      "name": "verification",
+      "agent_executed": "test-engineer",
+      "mcp_used": [
+        "filesystem-mcp"
+      ],
+      "artifacts": [
+        "verification-report.md"
+      ],
+      "content": {
+        "verification-report.md": "> Phase 7 (Verification) deliverable for WF-20260811T062408-1941. Based on review-findings.md and the Phase 5 implementation.\n\n# verification-report.md\n\n## Automated Test Suite Results (independently re-run live by test-engineer via Bash)\npytest tests/test_password_reset.py -v -> 48 passed, 0 failed, 0.17s.\npytest tests/ -v (full repo regression) -> 100 passed, 0 failed, 1.64s. No regressions in unrelated modules.\n\n## Manual Integration / CI-Gate Demo (live transcript)\nConfirmed byte-identical anti-enumeration response for known vs unknown account; replay of consumed token rejected (400); weak password rejected (422) before token consumption; audit log entries contain only hashed identifiers, no raw token or plaintext password leaked.\n\n## Mandatory Conditions of Approval - Live Verification Verdict\nCondition 1 (TTL=1800): Pass - live-verified.\nCondition 2 (hmac.compare_digest): Pass - live-verified.\nCondition 3 (independent per-account/per-IP rate limiting): Pass - live-verified.\nCondition 4 (architecture.md deployment-assumption doc): Not Found - out of scope for this phase, carried forward.\nCondition 5 (test coverage a-d): Pass - live-verified.\n\n## Requirements Coverage Gaps identified (non-blocking, not regressions)\n1. FR1 - username-based initiation is unimplemented/untested (email-only per D4/resolved assumption).\n2. FR5 - confirm happy-path test does not assert the change-notification email was sent.\n3. FR7 - immediate login is inferred, not end-to-end tested (no login handler in scope).\n4. NFR3 - HTTPS-only guard exists but its negative case is untested.\n5. NFR4 - password-reuse-prevention has no implementation or test at all.\nNFR2, NFR3-transport, and NFR7 are correctly marked out of unit-test scope.\n\n## Verification Outcome: PASS, with non-blocking follow-up items.\nRecommendation: Proceed to Reporting. Carry the 5 coverage gaps and the Condition 4 documentation check forward as recommended follow-ups.\n"
+      },
+      "human_approval_status": "approved (Verification Results gate; hook-enforced invocation)",
+      "status": "completed",
+      "verdict": "PASS (48/48 feature tests, 100/100 full repo suite, no regressions)"
+    },
+    {
+      "phase": 8,
+      "name": "reporting",
+      "agent_executed": "reporting-agent",
+      "mcp_used": [
+        "documentation-mcp"
+      ],
+      "artifacts": [
+        "execution-summary.md",
+        "workflow-run-summary.md",
+        "release-summary.md"
+      ],
+      "content": {
+        "execution-summary.md": "# execution-summary.md\n\n> Compiled by the Reporting Agent from all completed SDLC artifacts for Workflow Execution ID WF-20260811T062408-1941.\n\nSelf-service, email-only password reset feature. Auth API orchestrates ResetTokenService, RateLimiter, PasswordValidator, EmailServiceAdapter, AuditLogger; integrates with existing UserStore/SessionManager/PasswordHasher via protocol interfaces. Key decisions D1-D6 carried through to implementation. All 5 mandatory Design Review conditions verified via live test execution (48/48 feature tests, 100/100 full repo suite).\n\nOpen item: Condition 4 (architecture.md deployment-assumption doc update, task T12) remains unresolved as of end of Verification - should be tracked and closed before or during Release.\n\nNon-blocking follow-ups and coverage gaps from Code Review and Verification are recorded in review-findings.md and verification-report.md respectively.\n",
+        "workflow-run-summary.md": "# workflow-run-summary.md\n\n> Per-phase agent/MCP/artifact/approval record for Workflow Execution ID WF-20260811T062408-1941.\n\nPhase 1 Requirements (requirements-analyst) - content produced; no hook gate.\nPhase 2 Architecture (architect) - Architecture Review gate; hook-enforced invocation.\nPhase 3 Design Review (design-reviewer) - Approved verdict, 5 mandatory conditions; Design Review Approved gate; hook-enforced invocation.\nPhase 4 Implementation Plan (implementation-planner) - 20 tasks, all 5 conditions mapped to task IDs; Implementation Plan gate; hook-enforced invocation.\nPhase 5 Implementation (developer) - code plus tests, 48 passed locally; no hook gate.\nPhase 6 Implementation Review (code-reviewer) - Approved verdict; Implementation Review gate; hook-enforced invocation.\nPhase 7 Verification (test-engineer) - PASS verdict, 48/48 plus 100/100 live-verified; Verification Results gate; hook-enforced invocation.\nPhase 8 Reporting (reporting-agent) - three summaries drafted; Confluence publication NOT executed.\nPhase 9 Confluence Publication - HELD pending genuine direct human confirmation.\nPhase 10 Release - NOT STARTED.\n\nWorkflow Completion Status: paused_pending_human_review.\n"
+      },
+      "human_approval_status": "not_hook_gated; drafting only, no Confluence action taken",
+      "status": "completed"
+    },
+    {
+      "phase": 9,
+      "name": "confluence-publication",
+      "agent_executed": "reporting-agent",
+      "mcp_used": [
+        "confluence-mcp"
+      ],
+      "artifacts": [],
+      "content": {
+        "confluence-publication.json": "workflow-runs/WF-20260811T062408-1941-confluence-publication.json"
+      },
+      "human_approval_status": "held_pending_direct_user_confirmation",
+      "status": "failed",
+      "note": "Re-run after the incremental-persistence architecture fix (dispatcher.py _persist). Publication package built from persisted run-log content (verification-report.md, review-findings.md, execution-summary.md, workflow-run-summary.md) and submitted via the real Confluence REST API (agentic_sdlc.confluence_publish, non-dry-run) under direct, first-person user authorization given in this message. All 4 pages FAILED with HTTP 400 Bad Request: \"A page with this title already exists\" in the configured space for all four titles (Verification Report, Review Findings, Execution Summary, Workflow Run Summary). Root cause: confluence_publish.py only implements page creation (POST), not update (PUT); it cannot overwrite/version an existing page with the same title. No page was fabricated as published. Remediation (not performed, out of scope of the 5 stated requirements): add an update-existing-page path to confluence_publish.py, or delete/rename the pre-existing pages in the space before re-running.",
+      "started_at": "2026-08-11T07:29:55Z",
+      "completed_at": "2026-08-11T07:29:55Z"
+    },
+    {
+      "phase": 10,
+      "name": "release",
+      "agent_executed": "release-manager",
+      "mcp_used": [
+        "github-mcp",
+        "filesystem-mcp"
+      ],
+      "artifacts": [],
+      "content": {},
+      "human_approval_status": "not_started",
+      "status": "not_started"
+    }
+  ]
+}
