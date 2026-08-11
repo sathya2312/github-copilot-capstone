@@ -1,0 +1,12 @@
+{
+  "name": "documentation-mcp",
+  "description": "Filesystem MCP server scoped to documentation and artifact folders only, used for grounding drafts and compiling reports. Same server type as filesystem-mcp but with a different root scope. On Windows, invoked via cmd /c to bypass PowerShell's script-execution policy.",
+  "type": "stdio",
+  "command": "cmd",
+  "args": [
+    "/c", "npx", "-y", "@modelcontextprotocol/server-filesystem",
+    "${workspaceFolder}/docs",
+    "${workspaceFolder}/workflow-runs"
+  ],
+  "env": {}
+}

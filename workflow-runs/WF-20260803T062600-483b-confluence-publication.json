@@ -1,0 +1,36 @@
+{
+  "run_id": "WF-20260803T062600-483b",
+  "published_at": "2026-08-03T07:00:49Z",
+  "publication_status": "pending",
+  "reason": "Confluence MCP publication unavailable: unresolved URL placeholder ${input:confluence_url} prevented API connection.",
+  "pages": [
+    {
+      "title": "Verification Report",
+      "source_artifact": ".github/artifacts/verification/verification-report.md",
+      "page_id": null,
+      "page_url": null,
+      "publication_status": "pending"
+    },
+    {
+      "title": "Review Findings",
+      "source_artifact": ".github/artifacts/code-review/review-findings.md",
+      "page_id": null,
+      "page_url": null,
+      "publication_status": "pending"
+    },
+    {
+      "title": "Execution Summary",
+      "source_artifact": ".github/artifacts/reporting/execution-summary.md",
+      "page_id": null,
+      "page_url": null,
+      "publication_status": "pending"
+    },
+    {
+      "title": "Workflow Run Summary",
+      "source_artifact": ".github/artifacts/reporting/workflow-run-summary.md",
+      "page_id": null,
+      "page_url": null,
+      "publication_status": "pending"
+    }
+  ]
+}

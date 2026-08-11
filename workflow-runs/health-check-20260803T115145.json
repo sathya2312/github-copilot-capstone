@@ -1,0 +1,15 @@
+﻿{
+    "run_type":  "health_check",
+    "executed_at":  "2026-08-03T06:21:45.6780451Z",
+    "page":  {
+                 "publication_status":  "skipped",
+                 "page_url":  "skipped",
+                 "page_id":  "skipped",
+                 "published_at":  "2026-08-03T06:21:45.6960440Z"
+             },
+    "checks":  {
+                   "page_creation_successful":  null,
+                   "server_reachable":  true,
+                   "authentication_successful":  false
+               }
+}

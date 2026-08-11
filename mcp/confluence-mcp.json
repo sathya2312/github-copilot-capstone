@@ -1,0 +1,13 @@
+{
+  "name": "confluence-mcp",
+  "description": "Confluence MCP server using mcp-atlassian 0.23.0 (PyPI). Installed via python -m pip install mcp-atlassian. Launched via 'python -m uv tool run mcp-atlassian'. Credentials resolve from OS environment variables and are never stored in this file.",
+  "type": "stdio",
+  "command": "python",
+  "args": ["-m", "uv", "tool", "run", "mcp-atlassian"],
+  "env": {
+    "CONFLUENCE_URL": "${CONFLUENCE_URL}",
+    "CONFLUENCE_USERNAME": "${CONFLUENCE_USERNAME}",
+    "CONFLUENCE_PERSONAL_TOKEN": "${CONFLUENCE_PERSONAL_TOKEN}",
+    "CONFLUENCE_SPACE": "${CONFLUENCE_SPACE}"
+  }
+}

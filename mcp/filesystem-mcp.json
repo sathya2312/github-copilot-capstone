@@ -1,0 +1,13 @@
+{
+  "name": "filesystem-mcp",
+  "description": "Filesystem MCP server scoped to this repository's source, tests, and workflow-run logs. Uses @modelcontextprotocol/server-filesystem via npx. On Windows, npx is invoked via cmd /c to bypass PowerShell's script-execution policy.",
+  "type": "stdio",
+  "command": "cmd",
+  "args": [
+    "/c", "npx", "-y", "@modelcontextprotocol/server-filesystem",
+    "${workspaceFolder}/src",
+    "${workspaceFolder}/tests",
+    "${workspaceFolder}/workflow-runs"
+  ],
+  "env": {}
+}
